@@ -17,6 +17,13 @@
   }
 }
 
+.highlight {
+    color: red;
+    background-color: yellow;
+    padding: 10px;
+    border-radius: 8px;
+}
+
 .hero {
   position: relative;
 

@@ -1,4 +1,5 @@
 import StudentCard from "./StudentCard";
+import Counter from "./counter";
 
 const students = [
     { id: 1, name: 'Ahmed', age: 22, course: 'Full Stack', score: 85 },
@@ -19,7 +20,13 @@ function App() {
                     score={student.score}
                 />
             ))}
+            <br />
+            <br />
+            <div>
+                <Counter />
+            </div>
         </div>
+        
     )
 }
 
