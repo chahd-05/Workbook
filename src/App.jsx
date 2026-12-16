@@ -1,6 +1,7 @@
 import StudentCard from "./StudentCard";
 import Counter from "./counter";
 import ProductCard from "./ProductCard";
+import { useState } from "react";
 
 const students = [
     { id: 1, name: 'Ahmed', age: 22, course: 'Full Stack', score: 85 },
@@ -10,16 +11,33 @@ const students = [
 ];
 
 const products = [
-    { id: 1, name: "Phone", category: "Electronics", price: 3000 },
-    { id: 2, name: "Chair", category: "Furniture", price: 500 },
-    { id: 3, name: "Headphones", category: "Electronics", price: 700 },
-    { id: 4, name: "Desk", category: "Furniture", price: 1200 },
+  { id: 1, name: 'Laptop', price: 8000, category: 'Electronics' },
+  { id: 2, name: 'Phone', price: 3500, category: 'Electronics' },
+  { id: 3, name: 'Chair', price: 500, category: 'Furniture' },
+  { id: 4, name: 'Desk', price: 1200, category: 'Furniture' },
+  { id: 5, name: 'Headphones', price: 300, category: 'Electronics' },
+  { id: 6, name: 'Notebook', price: 30, category: 'Office' },
 ];
 
-
 function App() {
+
+    const [search, setSearch] = useState("");
+
+    const filtredProducts = products.filter((product) => 
+        product.name.toLowerCase().includes(search.toLocaleLowerCase())
+    );
+
     return (
+
         <div>
+
+            <input 
+            type="text" 
+            placeholder="search..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            />
+
             {students.map((student) => (
                 <StudentCard
                     key={student.id}
@@ -36,7 +54,7 @@ function App() {
             </div>
 
             <article>
-                {products.map((product) => (
+                {filtredProducts.map((product) => (
                     <ProductCard
                         key={product.id}
                         product={product}
